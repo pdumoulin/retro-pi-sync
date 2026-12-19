@@ -1,10 +1,23 @@
 #!/bin/bash
 
-# uploading to retropi or downloading from retropi
-MODE=$1
+set -euo pipefail
+
+# params
+MODE="${1:-unset}"
+REMOTE_USER="${2:-$USER}"
+REMOTE_IP=192.168.50.151
+
 if [[ ( -z "$MODE" ) || ( "$MODE" != "down" && "$MODE" != "up") ]]; then
     echo "\$1 must be set to 'up' or 'down'"
     exit
+fi
+
+# test connection
+if ssh -q -o BatchMode=yes -o ConnectTimeout=5 $REMOTE_USER@$REMOTE_IP exit; then
+    echo "Connection verified."
+else
+    echo "Connection failed."
+    exit 1
 fi
 
 # color for clearer output
@@ -12,20 +25,16 @@ echo_green () {
     echo -e "\033[0;32m$1\033[0m"
 };
 
-# remote retropi locations
-REMOTE_USER=pi
-REMOTE_IP=192.168.50.151
-
 # rsync command to use
 RSYNC_OPTS="rsync -avz -e ssh"
 
 # tuples of directories to sync (remote local)
 DIRS=(
-    "/home/pi/RetroPie/BIOS/ ./data/bios/"
-    "/home/pi/RetroPie/roms/ ./data/roms/"
-    "/home/pi/.emulationstation/downloaded_images/ ./data/downloaded_images/"
-    "/home/pi/.emulationstation/downloaded_media/ ./data/downloaded_media/"
-    "/home/pi/.emulationstation/gamelists/ ./data/gamelists/"
+    "/home/$REMOTE_USER/RetroPie/BIOS/ ./data/bios/"
+    "/home/$REMOTE_USER/RetroPie/roms/ ./data/roms/"
+    "/home/$REMOTE_USER/.emulationstation/downloaded_images/ ./data/downloaded_images/"
+    "/home/$REMOTE_USER/.emulationstation/downloaded_media/ ./data/downloaded_media/"
+    "/home/$REMOTE_USER/.emulationstation/gamelists/ ./data/gamelists/"
 )
 
 
