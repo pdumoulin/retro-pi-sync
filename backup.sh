@@ -26,7 +26,7 @@ echo_green () {
 };
 
 # rsync command to use
-RSYNC_OPTS="rsync -avz -e ssh"
+RSYNC_OPTS="rsync -avz -e ssh --no-links"
 
 # tuples of directories to sync (remote local)
 DIRS=(
@@ -35,6 +35,8 @@ DIRS=(
     "/home/$REMOTE_USER/.emulationstation/downloaded_images/ ./data/downloaded_images/"
     "/home/$REMOTE_USER/.emulationstation/downloaded_media/ ./data/downloaded_media/"
     "/home/$REMOTE_USER/.emulationstation/gamelists/ ./data/gamelists/"
+    "/home/$REMOTE_USER/.emulationstation/es_settings.cfg ./data/es_settings.cfg"
+    "/home/$REMOTE_USER/.emulationstation/es_input.cfg ./data/es_input.cfg"
 )
 
 
